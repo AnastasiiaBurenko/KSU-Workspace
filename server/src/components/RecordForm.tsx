@@ -44,7 +44,7 @@ export const RecordForm: React.FC<RecordFormProps> = ({ onSuccess, onClose }) =>
 
       onSuccess();
       onClose();
-    } catch (err: any) {
+      catch (err: unknown) {      
       console.error("Помилка збереження:", err);
       setError("Не вдалося зберегти запис на сервері.");
     } finally {
