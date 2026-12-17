@@ -24,7 +24,7 @@ export const RecordForm: React.FC<RecordFormProps> = ({ onSuccess, onClose }) =>
     setLoading(true);
 
     try {
-      const response = await fetch('http://localhost:5000/api/records', {
+      const response = await fetch('https://ksu-workspace-1.onrender.com/api/records', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
