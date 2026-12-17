@@ -25,10 +25,11 @@ export const RecordForm: React.FC<RecordFormProps> = ({ onSuccess, onClose }) =>
 
     try {
       const response = await fetch('https://ksu-workspace-1.onrender.com/api/records', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        method:   'POST',
+      headers: {
+     'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+      },
         body: JSON.stringify({
           title: title.trim(),
           description: description.trim(),
