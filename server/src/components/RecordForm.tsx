@@ -24,6 +24,12 @@ export const RecordForm: React.FC<RecordFormProps> = ({ onSuccess, onClose }) =>
     setLoading(true);
 
     try {
+      const token = sessionStorage.getItem('token');
+
+if (!token) {
+  setError('Необхідно увійти в систему.');
+  return;
+}
       const response = await fetch('https://ksu-workspace-1.onrender.com/api/records', {
         method:   'POST',
       headers: {
@@ -44,7 +50,7 @@ export const RecordForm: React.FC<RecordFormProps> = ({ onSuccess, onClose }) =>
 
       onSuccess();
       onClose();
-      catch (err: unknown) {      
+    } catch (err: unknown) {    
       console.error("Помилка збереження:", err);
       setError("Не вдалося зберегти запис на сервері.");
     } finally {
