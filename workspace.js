@@ -236,10 +236,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const body = {
-            title: document.getElementById('title').value.trim(),
-            description: document.getElementById('notes').value.trim(),
-            category: document.getElementById('category').value
-        };
+              title: document.getElementById('title').value.trim(),
+              description: document.getElementById('notes').value.trim(),
+              category: document.getElementById('category').value,
+              date: document.getElementById('deadline').value,
+              status: document.getElementById('status').value,
+              priority: Number(document.getElementById('priority').value),
+              discipline: document.getElementById('discipline').value
+              };
         const deadline = document.getElementById('deadline').value;
         if (deadline) body.date = deadline;
 
