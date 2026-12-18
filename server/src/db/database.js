@@ -40,6 +40,21 @@ export async function initDatabase() {
       password_hash TEXT NOT NULL
     )
   `);
+    await pool.query(`
+    ALTER TABLE records
+      ADD COLUMN IF NOT EXISTS user_id INTEGER
+        REFERENCES users(id) ON DELETE CASCADE,
+      ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'У процесі',
+      ADD COLUMN IF NOT EXISTS priority INTEGER NOT NULL DEFAULT 3
+        CHECK (priority BETWEEN 1 AND 5),
+      ADD COLUMN IF NOT EXISTS discipline TEXT NOT NULL DEFAULT '',
+      ADD COLUMN IF NOT EXISTS is_archived BOOLEAN NOT NULL DEFAULT FALSE
+  `);
+
+  await pool.query(`
+    CREATE INDEX IF NOT EXISTS idx_records_user_id
+    ON records(user_id)
+  `);
   await pool.query('CREATE INDEX IF NOT EXISTS idx_records_category ON records (category)');
   await pool.query('CREATE INDEX IF NOT EXISTS idx_records_title ON records (title)');
 
